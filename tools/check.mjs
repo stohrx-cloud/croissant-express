@@ -29,15 +29,18 @@ for (const [w, h] of [[1440, 900], [1280, 720], [1024, 768], [820, 1180], [430, 
   // order flow
   await p.locator('#menu').scrollIntoViewIfNeeded();
   const first = p.locator('.bar[open] .add').first(); await first.click(); await first.click();
-  await p.locator('.bar summary').nth(4).click();
+  await p.locator('.bar summary').nth(4).click(); await p.waitForTimeout(650);
   await p.locator('.bar').nth(4).locator('.add').nth(1).click();   // large espresso
-  const t = await p.evaluate(() => ({ lines: [...document.querySelectorAll('#ticket-lines li')].map(l => l.innerText.replace(/\s+/g, ' ')), total: document.querySelector('#ticket-total').textContent, bar: document.querySelector('#cart-bar').hidden, badge: document.querySelector('.add.has .n').textContent, opts: document.querySelector('#ticket-time').options.length }));
+  await p.waitForTimeout(500);
+  const t =await p.evaluate(() => ({ lines: [...document.querySelectorAll('#ticket-lines li')].map(l => l.innerText.replace(/\s+/g, ' ')), total: document.querySelector('#ticket-total').textContent, bar: document.querySelector('#cart-bar').hidden, badge: document.querySelector('.add.has .n').textContent, opts: document.querySelector('#ticket-time').options.length }));
   if (t.total !== '$44.75') fail('total ' + t.total + ' ' + JSON.stringify(t.lines));
   if (t.lines.length !== 2 || t.badge !== '2' || t.opts < 1) fail('ticket ' + JSON.stringify(t));
   await p.locator('#ticket-lines button[data-by="-1"]').first().click();
   const t2 = await p.evaluate(() => document.querySelector('#ticket-total').textContent);
   if (t2 !== '$24.25') fail('after minus ' + t2);
+  await p.waitForTimeout(500);
   await p.fill('#ticket-name', 'Sam'); await p.locator('#ticket-form button[type=submit]').click();
+  await p.waitForTimeout(700);
   const d = await p.evaluate(() => ({ done: !document.querySelector('#ticket-done').hidden, text: document.querySelector('#ticket-done-h').textContent, form: document.querySelector('#ticket-form').hidden, lines: document.querySelectorAll('#ticket-lines li').length, has: document.querySelectorAll('.add.has').length }));
   if (!d.done || !d.form || d.lines || d.has || !/Thanks, Sam\. 2 items/.test(d.text)) fail('done ' + JSON.stringify(d)); else console.log('  order ok:', d.text);
   if (errs.length) fail('errors: ' + errs.join(' | '));

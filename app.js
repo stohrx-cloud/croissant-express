@@ -75,6 +75,44 @@
     frame();
   }
 
+  /* ---------- folding: one gentle height curve for everything that opens or closes ---------- */
+  var EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
+  function fold(el, open, after) {
+    if (el._open === undefined) el._open = !el.hidden;
+    if (el._open === open) return;
+    el._open = open;
+    if (still || !el.animate) { el.hidden = !open; if (after) after(); return; }
+    var from = el.hidden ? 0 : el.getBoundingClientRect().height;
+    if (el._anim) el._anim.cancel();
+    el.hidden = false;
+    var to = open ? el.getBoundingClientRect().height : 0;
+    el.style.overflow = 'hidden';
+    var a = el._anim = el.animate(
+      [{ height: from + 'px', opacity: open ? 0 : 1 }, { height: to + 'px', opacity: open ? 1 : 0 }],
+      { duration: Math.min(380, 220 + Math.abs(to - from) * 0.28), easing: EASE });
+    a.onfinish = function () { el._anim = null; el.style.overflow = ''; if (!open) el.hidden = true; if (after) after(); };
+  }
+
+  /* ---------- menu bars open and close on that curve ---------- */
+  $$('.bar').forEach(function (bar) {
+    var sum = $('summary', bar), wrap = document.createElement('div'), want = bar.open, anim = null;
+    wrap.className = 'fold'; wrap.appendChild($('.items', bar)); bar.appendChild(wrap);
+    bar.classList.toggle('is-open', want);
+    sum.addEventListener('click', function (e) {
+      e.preventDefault();
+      want = !want; bar.classList.toggle('is-open', want);
+      if (still || !wrap.animate) { bar.open = want; return; }
+      var from = bar.open ? wrap.getBoundingClientRect().height : 0;
+      if (anim) anim.cancel();
+      bar.open = true;
+      var opening = want, to = opening ? wrap.getBoundingClientRect().height : 0;
+      anim = wrap.animate(
+        [{ height: from + 'px', opacity: opening ? 0 : 1 }, { height: to + 'px', opacity: opening ? 1 : 0 }],
+        { duration: Math.min(460, 260 + Math.abs(to - from) * 0.3), easing: EASE });
+      anim.onfinish = function () { anim = null; if (!opening) bar.open = false; };
+    });
+  });
+
   /* ---------- the pickup order ---------- */
   var cart = {};                       // key -> { name, size, price, qty }
   var order = [];                      // keys in the order they were added
@@ -82,7 +120,7 @@
   var lines = $('#ticket-lines'), empty = $('#ticket-empty'), form = $('#ticket-form'), totalEl = $('#ticket-total');
   var done = $('#ticket-done'), doneH = $('#ticket-done-h'), timeSel = $('#ticket-time'), nameIn = $('#ticket-name');
   var barEl = $('#cart-bar'), barN = $('#cart-bar-n'), barT = $('#cart-bar-t'), ticket = $('#order');
-  var buttons = {};
+  var buttons = {}, doneShown = false;
 
   $$('.items li[data-p]').forEach(function (li) {
     var nm = $('b', li).textContent, two = li.hasAttribute('data-p2');
@@ -105,7 +143,7 @@
     if (!cart[key]) { if (by < 0 || !item) return; cart[key] = { name: item.name, size: item.size, price: item.price, qty: 0 }; order.push(key); }
     cart[key].qty += by;
     if (cart[key].qty <= 0) { delete cart[key]; order.splice(order.indexOf(key), 1); }
-    if (!done.hidden) { done.hidden = true; }
+    doneShown = false;
     render();
   }
 
@@ -114,7 +152,11 @@
     order.forEach(function (k) { count += cart[k].qty; sum += cart[k].qty * cart[k].price; });
     // keep existing rows, so only the changed number moves
     var seen = {};
-    $$('li', lines).forEach(function (li) { var k = li.dataset.k; if (!cart[k]) li.remove(); else seen[k] = li; });
+    $$('li', lines).forEach(function (li) {
+      var k = li.dataset.k;
+      if (cart[k]) { seen[k] = li; fold(li, true); }
+      else fold(li, false, function () { if (!cart[k] && li.parentNode) li.parentNode.removeChild(li); });
+    });
     order.forEach(function (k) {
       var it = cart[k], li = seen[k];
       if (!li) {
@@ -128,6 +170,7 @@
         bs[0].textContent = '−'; bs[0].setAttribute('aria-label', 'One fewer ' + it.name);
         bs[1].textContent = '+'; bs[1].setAttribute('aria-label', 'One more ' + it.name);
         lines.appendChild(li);
+        if (!still) { li.hidden = true; fold(li, true); }
       }
       $('output', li).textContent = it.qty;
       $('.t-sum', li).textContent = money(it.qty * it.price);
@@ -137,8 +180,9 @@
       b.classList.toggle('has', q > 0);
       $('.n', b).textContent = q || '';
     });
-    empty.hidden = count > 0 || !done.hidden;
-    form.hidden = count === 0;
+    fold(empty, count === 0 && !doneShown);
+    fold(form, count > 0);
+    fold(done, doneShown);
     totalEl.textContent = money(sum);
     barN.textContent = count + (count === 1 ? ' item' : ' items');
     barT.textContent = money(sum);
@@ -176,9 +220,9 @@
     when = timeSel.value === 'asap' ? 'in about 15 minutes' : 'for ' + when.replace(/^Today /, '').replace(/^Tomorrow /, 'tomorrow at ');
     doneH.textContent = 'Thanks, ' + (nameIn.value.trim() || 'friend') + '. ' + count + (count === 1 ? ' item ' : ' items ') + when + '.';
     cart = {}; order = [];
-    done.hidden = false;
+    doneShown = true;
     render();
     done.focus({ preventScroll: true });
   });
-  $('#ticket-again').addEventListener('click', function () { done.hidden = true; fillTimes(); render(); });
+  $('#ticket-again').addEventListener('click', function () { doneShown = false; fillTimes(); render(); });
 })();
