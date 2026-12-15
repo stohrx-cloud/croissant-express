@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/c.webp">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 
@@ -48,49 +48,45 @@
 <main>
 
 <section class="intro" aria-labelledby="h-intro">
-  <div class="intro-side">
-    <h2 id="h-intro" class="rv">Baked twice a day</h2>
-    <figure class="rv">
-      <img src="assets/img/togo.webp" width="1300" height="1191" loading="lazy" alt="A croissant in one hand and a coffee to go in the other">
-      <figcaption>A croissant and a coffee to go. That is the express part.</figcaption>
-    </figure>
-  </div>
+  <figure class="rv">
+    <img src="assets/img/togo.webp" width="1300" height="1191" loading="lazy" alt="A croissant in one hand and a coffee to go in the other">
+    <figcaption>A croissant and a coffee to go. That is the express part.</figcaption>
+  </figure>
   <div class="intro-main">
-    <p class="statement rv">We bake twice a day with real butter, so the croissant you pick up at three is as fresh as the one at seven.</p>
-    <p class="more rv">Since 1991 they have shared the counter on Lakeshore Road with tarts, Napoleons and half-moon cookies, under a breakfast and sandwich menu chalked on the wall.</p>
+    <h2 id="h-intro" class="rv">Baked twice a day</h2>
+    <p class="lead rv">We bake twice a day with real butter, so the croissant you pick up at three is as fresh as the one at seven.</p>
+    <p class="rv">Since 1991 they have shared the counter on Lakeshore Road with tarts, Napoleons and half-moon cookies, under a breakfast and sandwich menu chalked on the wall.</p>
+    <p class="rv"><a class="btn" href="#menu">See the menu</a></p>
   </div>
 </section>
 
 <section class="case" id="case" aria-labelledby="h-case">
-  <h2 id="h-case" class="rv">In the case</h2>
-  <ul class="case-list rv" id="case-list">
-    <li>Butter croissant</li>
-    <li>Chocolate croissant</li>
-    <li>Almond croissant</li>
-    <li>Pistachio croissant</li>
-    <li>Cinnamon bun</li>
-    <li>Napoleon</li>
-    <li>Eclair</li>
-    <li>Puff cream</li>
-    <li>Apple flan</li>
-    <li>Apple slice</li>
-    <li>Apricot tart</li>
-    <li>Mixed berry tart</li>
-    <li>Hazelnut tart</li>
-    <li>Almond tart</li>
-    <li>Mini tarts</li>
-    <li>Brownie</li>
-    <li>Coconut squares</li>
-    <li>Almond squares</li>
-    <li>Almond half-moon</li>
-    <li>Pistachio half-moon</li>
-    <li>Jam cookie</li>
-    <li>Empire cookie</li>
-    <li>Baguette</li>
-  </ul>
-  <div class="case-foot rv">
-    <p>The case changes with the day and the season. For a full box or a big order, call ahead and we will set it aside.</p>
-    <a class="btn" href="tel:+19058452267">Call (905) 845-2267</a>
+  <div class="case-head">
+    <h2 id="h-case" class="rv">In the case</h2>
+    <div class="case-note rv">
+      <p>The case changes with the day and the season. For a full box or a big order, call ahead and we will set it aside.</p>
+      <a class="btn" href="tel:+19058452267">Call (905) 845-2267</a>
+    </div>
+  </div>
+  <div class="case-cols">
+    <div class="rv">
+      <h3>Croissants</h3>
+      <ul><li>Butter</li><li>Chocolate</li><li>Almond</li><li>Pistachio</li></ul>
+      <h3>Bread</h3>
+      <ul><li>Baguette</li></ul>
+    </div>
+    <div class="rv">
+      <h3>Pastries</h3>
+      <ul><li>Cinnamon bun</li><li>Napoleon</li><li>Eclair</li><li>Puff cream</li><li>Apple flan</li><li>Apple slice</li></ul>
+    </div>
+    <div class="rv">
+      <h3>Tarts</h3>
+      <ul><li>Apricot</li><li>Mixed berry</li><li>Hazelnut</li><li>Almond</li><li>Mini tarts</li></ul>
+    </div>
+    <div class="rv">
+      <h3>Squares and cookies</h3>
+      <ul><li>Brownie</li><li>Coconut squares</li><li>Almond squares</li><li>Almond half-moon</li><li>Pistachio half-moon</li><li>Jam cookie</li><li>Empire cookie</li></ul>
+    </div>
   </div>
 </section>
 
@@ -257,12 +253,18 @@
 </section>
 
 <section class="visit" id="visit" aria-labelledby="h-visit">
-  <h2 id="h-visit" class="row">Find us <img src="assets/img/plate.webp" width="700" height="622" loading="lazy" alt=""></h2>
-  <a class="row" href="https://www.google.com/maps/search/?api=1&query=Croissant+Express+Bakery%2C+325+Lakeshore+Rd+E%2C+Oakville%2C+ON">325 Lakeshore Road East</a>
-  <p class="row">Oakville, Ontario L6J 1J4</p>
-  <p class="row" id="hours-row">Weekdays 7 to 5, weekends 8 to 4</p>
-  <a class="row" href="tel:+19058452267">(905) 845-2267</a>
-  <a class="row row-go" href="#menu">Hungry? <span class="go" aria-hidden="true"></span><span class="vh">Order for pickup</span></a>
+  <div class="visit-info">
+    <h2 id="h-visit" class="rv">Find us</h2>
+    <dl class="rv">
+      <div><dt>Address</dt><dd>325 Lakeshore Road East<br>Oakville, Ontario L6J 1J4</dd></div>
+      <div><dt>Hours</dt><dd>Monday to Friday, 7 am to 5 pm<br>Saturday and Sunday, 8 am to 4 pm</dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+19058452267">(905) 845-2267</a></dd></div>
+    </dl>
+    <p class="visit-act rv"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Croissant+Express+Bakery%2C+325+Lakeshore+Rd+E%2C+Oakville%2C+ON">Get directions</a> <a class="plain" href="#menu">Order for pickup</a></p>
+  </div>
+  <div class="visit-map rv">
+    <iframe title="Map showing Croissant Express Bakery on Lakeshore Road East" src="https://www.google.com/maps?q=Croissant+Express+Bakery%2C+325+Lakeshore+Rd+E%2C+Oakville%2C+ON&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
 </section>
 
 </main>
@@ -286,6 +288,6 @@
 
 <a class="cart-bar" id="cart-bar" href="#order" hidden><span id="cart-bar-n">1 item</span><b id="cart-bar-t">$0.00</b><span>View order</span></a>
 
-<script src="app.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>
