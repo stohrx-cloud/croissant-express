@@ -114,7 +114,7 @@
   });
 
   /* ---------- the pickup order ---------- */
-  var cart = {};                       // key -> { name, size, price, qty }
+  var cart = {};                       // key -> { name, note, price, qty }
   var order = [];                      // keys in the order they were added
   var money = function (n) { return '$' + n.toFixed(2); };
   var lines = $('#ticket-lines'), empty = $('#ticket-empty'), form = $('#ticket-form'), totalEl = $('#ticket-total');
@@ -123,16 +123,17 @@
   var buttons = {}, doneShown = false;
 
   $$('.items li[data-p]').forEach(function (li) {
-    var nm = $('b', li).textContent, two = li.hasAttribute('data-p2');
+    var nm = $('b', li).textContent, two = li.hasAttribute('data-p2'), group = li.parentNode.getAttribute('data-g') || '';
     [['p', two ? 'S' : ''], ['p2', 'L']].forEach(function (pair) {
       var v = li.getAttribute('data-' + pair[0]); if (!v) return;
-      var size = pair[1], key = nm + '|' + size, price = parseFloat(v);
+      var size = pair[1], key = group + '|' + nm + '|' + size, price = parseFloat(v);
+      var note = [size === 'S' ? 'Small' : size === 'L' ? 'Large' : '', group].filter(Boolean).join(', ');
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'add';
       b.setAttribute('aria-label', 'Add ' + (size === 'S' ? 'small ' : size === 'L' ? 'large ' : '') + nm + ', ' + money(price));
       b.innerHTML = (size ? '<i>' + size + '</i>' : '') + '<span>' + money(price) + '</span><span class="n" aria-hidden="true"></span>';
       b.addEventListener('click', function () {
-        change(key, +1, { name: nm, size: size, price: price });
+        change(key, +1, { name: nm, note: note, price: price });
         b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
       });
       li.appendChild(b); buttons[key] = b;
@@ -140,7 +141,7 @@
   });
 
   function change(key, by, item) {
-    if (!cart[key]) { if (by < 0 || !item) return; cart[key] = { name: item.name, size: item.size, price: item.price, qty: 0 }; order.push(key); }
+    if (!cart[key]) { if (by < 0 || !item) return; cart[key] = { name: item.name, note: item.note, price: item.price, qty: 0 }; order.push(key); }
     cart[key].qty += by;
     if (cart[key].qty <= 0) { delete cart[key]; order.splice(order.indexOf(key), 1); }
     doneShown = false;
@@ -162,10 +163,8 @@
       if (!li) {
         li = document.createElement('li'); li.dataset.k = k;
         li.innerHTML = '<span class="t-name"></span><span class="step"><button type="button" data-by="-1"></button><output></output><button type="button" data-by="1"></button></span><span class="t-sum"></span>';
-        var sz = it.size === 'S' ? 'Small' : it.size === 'L' ? 'Large' : '';
-        $('.t-name', li).innerHTML = '';
         $('.t-name', li).appendChild(document.createTextNode(it.name));
-        if (sz) { var sm = document.createElement('small'); sm.textContent = sz; $('.t-name', li).appendChild(sm); }
+        if (it.note) { var sm = document.createElement('small'); sm.textContent = it.note; $('.t-name', li).appendChild(sm); }
         var bs = $$('button', li);
         bs[0].textContent = '−'; bs[0].setAttribute('aria-label', 'One fewer ' + it.name);
         bs[1].textContent = '+'; bs[1].setAttribute('aria-label', 'One more ' + it.name);

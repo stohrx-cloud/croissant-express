@@ -2,7 +2,7 @@
 import { chromium, webkit } from './pw.mjs';
 const eng = process.argv[2] || 'chrome';
 const b = eng === 'webkit' ? await webkit.launch({ executablePath: 'C:/Users/zacbe/AppData/Local/ms-playwright/webkit-2391/Playwright.exe' }) : await chromium.launch({ channel: 'chrome' });
-const url = 'file:///' + process.cwd().replace(/\\/g,'/') + '/index.html';
+const url = 'file:///' + process.cwd().replace(/\\/g,'/') + '/' + (process.env.PAGE || 'index.html');
 let bad = 0; const fail = (m) => { bad++; console.log('  FAIL', m); };
 for (const [w, h] of [[1440, 900], [1280, 720], [1024, 768], [820, 1180], [430, 932], [390, 844], [360, 740], [844, 390]]) {
   const p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: w < 900 });

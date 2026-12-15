@@ -4,7 +4,7 @@ import { chromium, webkit } from './pw.mjs';
 const eng = process.argv[2] || 'chrome';
 const b = eng === 'webkit' ? await webkit.launch({ executablePath: 'C:/Users/zacbe/AppData/Local/ms-playwright/webkit-2391/Playwright.exe' }) : await chromium.launch({ channel: 'chrome' });
 const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
-await p.goto('file:///' + process.cwd().replace(/\\/g, '/') + '/index.html', { waitUntil: 'networkidle' });
+await p.goto('file:///' + process.cwd().replace(/\\/g, '/') + '/' + (process.env.PAGE || 'index.html'), { waitUntil: 'networkidle' });
 await p.evaluate(() => document.fonts.ready);
 await p.evaluate(() => { const m = document.querySelector('#menu'); scrollTo({ top: m.offsetTop + 40, behavior: 'instant' }); });
 await p.waitForTimeout(900);

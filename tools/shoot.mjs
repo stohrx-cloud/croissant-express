@@ -8,7 +8,7 @@ const b = process.argv.includes('--webkit') ? await webkit.launch({ executablePa
 const p = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: +dpr });
 p.on('console', m => { if (m.type() === 'error') console.log('console error:', m.text()); });
 p.on('pageerror', e => console.log('page error:', e.message));
-await p.goto('file:///' + process.cwd().replace(/\\/g,'/') + '/index.html', { waitUntil: 'networkidle' });
+await p.goto('file:///' + process.cwd().replace(/\\/g,'/') + '/' + (process.env.PAGE || 'index.html'), { waitUntil: 'networkidle' });
 await p.evaluate(() => document.fonts.ready);
 const H = await p.evaluate(() => document.documentElement.scrollHeight);
 for (let y = 0; y < H; y += 300) { await p.evaluate(y => scrollTo({top:y,behavior:'instant'}), y); await p.waitForTimeout(40); }
