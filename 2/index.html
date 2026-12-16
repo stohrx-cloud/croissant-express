@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Croissant Express Bakery | Downtown Oakville</title>
+<meta name="description" content="All-butter croissants baked twice a day, breakfast and sandwiches at 325 Lakeshore Road East in downtown Oakville. Order ahead for pickup.">
+<meta name="theme-color" content="#ffe6ee">
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../assets/img/pink.webp">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div class="page">
+
+<header class="hero side" id="top">
+  <p class="open" id="open-line">325 Lakeshore Road East, Oakville</p>
+  <div class="arch" id="arch">
+    <img class="on" data-for="top" src="../assets/img/pink.webp" width="1500" height="1316" alt="Butter croissants scattered on a pink table">
+    <img data-for="menu" src="../assets/img/togo.webp" width="1300" height="1191" loading="lazy" alt="">
+    <img data-for="case" src="../assets/img/almond.webp" width="1100" height="1100" loading="lazy" alt="">
+    <img data-for="about" src="../assets/img/sugar.webp" width="1000" height="1260" loading="lazy" alt="">
+    <img data-for="visit" src="../assets/img/baguettes.webp" width="1000" height="1478" loading="lazy" alt="">
+  </div>
+  <h1 class="name" id="name"><span class="line">Croissant</span> <span class="line">Express<img class="cc" src="../assets/img/c.webp" width="600" height="1097" alt=""></span></h1>
+  <p class="say">All-butter croissants, baked twice a day on Lakeshore Road in downtown Oakville since 1991.</p>
+  <p class="side-act"><a class="btn" id="side-order" href="#menu">Order for pickup</a> <a class="plain" href="#visit">Find us</a></p>
+</header>
+
+<div class="col">
+<nav class="nav" aria-label="Main">
+  <a href="#menu">Menu</a>
+  <a href="#case">The case</a>
+  <a href="#about">Our story</a>
+  <a href="#visit">Visit</a>
+</nav>
+
+<main>
+
+<section class="menu" id="menu" data-photo="menu" aria-labelledby="h-menu">
+  <div class="sec-head">
+    <h2 id="h-menu">Menu</h2>
+    <p>Tap a price to add it to a pickup order.</p>
+  </div>
+  <div class="board">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Menu sections" hidden></div>
+    <div class="panels" id="panels">
+
+      <section class="panel" id="m-breakfast">
+        <h3>Breakfast</h3>
+        <ul class="items">
+          <li data-p="20.50"><span><b>Sunshine</b><small>Two eggs with a croissant, tomato, bacon and cheese</small></span></li>
+          <li data-p="20.50"><span><b>Morning Glory</b><small>Two eggs, toast and home fries with sausage, ham or bacon</small></span></li>
+          <li data-p="10.50"><span><b>Egg and Croissant</b></span></li>
+          <li data-p="15.50"><span><b>Classic Omelette</b><small>Two eggs and cheese</small></span></li>
+          <li data-p="20.50"><span><b>Veggie Omelette</b><small>Mushroom, bell pepper, onion, tomato and cheese</small></span></li>
+          <li data-p="16.50"><span><b>Egg White Omelette</b></span></li>
+          <li data-p="18.99"><span><b>Spinach Wrap</b><small>Eggs, feta and mushrooms</small></span></li>
+          <li data-p="19.99"><span><b>French Toast</b><small>Served with table syrup and fresh fruit</small></span></li>
+          <li data-p="20.50"><span><b>Eggs Benedict</b><small>Two eggs with bacon, ham or veggie, and fresh fruit</small></span></li>
+          <li data-p="18.99"><span><b>Breakfast Wrap</b><small>Eggs, bacon, cheese, lettuce and tomato</small></span></li>
+        </ul>
+      </section>
+
+      <section class="panel" id="m-sandwiches">
+        <h3>Sandwiches</h3>
+        <h4>Hot off the grill</h4>
+        <ul class="items" data-g="Hot sandwich">
+          <li data-p="16.99"><span><b>Melted Turkey</b></span></li>
+          <li data-p="18.99"><span><b>Grilled Chicken</b></span></li>
+          <li data-p="20.99"><span><b>Chicken Wrap</b></span></li>
+          <li data-p="22.99"><span><b>Grilled Chicken Veggie</b></span></li>
+          <li data-p="16.99"><span><b>Grilled Veggie</b></span></li>
+          <li data-p="22.99"><span><b>Chicken and Bacon</b></span></li>
+          <li data-p="19.99"><span><b>Melted Roast Beef</b></span></li>
+          <li data-p="17.99"><span><b>BLT with Cheese</b></span></li>
+          <li data-p="22.99"><span><b>Croque Madame</b></span></li>
+          <li data-p="20.99"><span><b>Croque Monsieur</b></span></li>
+          <li data-p="16.99"><span><b>Melted Tuna</b></span></li>
+          <li data-p="8.50"><span><b>Grilled Cheese</b></span></li>
+          <li data-p="16.99"><span><b>Tomato and Bacon Grilled Cheese</b></span></li>
+          <li data-p="20.25"><span><b>Tunacado</b></span></li>
+        </ul>
+        <h4>Cold on fresh bread</h4>
+        <ul class="items" data-g="Cold sandwich">
+          <li data-p="16.99"><span><b>Turkey</b></span></li>
+          <li data-p="16.99"><span><b>Ham</b></span></li>
+          <li data-p="13.99"><span><b>Veggie</b></span></li>
+          <li data-p="14.99"><span><b>Egg Salad</b></span></li>
+          <li data-p="19.99"><span><b>Turkey and Bacon</b></span></li>
+          <li data-p="16.99"><span><b>Avocado</b></span></li>
+          <li data-p="16.99"><span><b>Tuna</b></span></li>
+          <li data-p="17.99"><span><b>Roast Beef</b></span></li>
+          <li data-p="17.99"><span><b>Club</b></span></li>
+        </ul>
+      </section>
+
+      <section class="panel" id="m-salads">
+        <h3>Salads and soup</h3>
+        <ul class="items">
+          <li data-p="15.50"><span><b>Greek Salad</b></span></li>
+          <li data-p="15.50"><span><b>Garden Salad</b></span></li>
+          <li data-p="15.50"><span><b>Caesar Salad</b></span></li>
+          <li data-p="12.00"><span><b>Side Salad</b></span></li>
+          <li data-p="8.00" data-p2="10.00"><span><b>Soup of the Day</b></span></li>
+          <li data-p="8.00" data-p2="10.00"><span><b>Veggie Chili</b></span></li>
+        </ul>
+      </section>
+
+      <section class="panel" id="m-coffee">
+        <h3>Coffee and tea</h3>
+        <ul class="items">
+          <li data-p="2.75" data-p2="3.75"><span><b>Espresso</b></span></li>
+          <li data-p="3.75" data-p2="5.00"><span><b>Canadiano</b></span></li>
+          <li data-p="4.00" data-p2="5.00"><span><b>Macchiato</b></span></li>
+          <li data-p="4.25" data-p2="5.75"><span><b>Latte</b></span></li>
+          <li data-p="4.25" data-p2="5.75"><span><b>Cappuccino</b></span></li>
+          <li data-p="4.25" data-p2="5.75"><span><b>Cafe au Lait</b></span></li>
+          <li data-p="4.50" data-p2="6.00"><span><b>Chai Latte</b></span></li>
+          <li data-p="4.75" data-p2="6.25"><span><b>Hot Chocolate</b></span></li>
+          <li data-p="5.75" data-p2="7.00"><span><b>Mocha</b></span></li>
+          <li data-p="5.25"><span><b>Flat White</b><small>One size</small></span></li>
+          <li data-p="5.75" data-p2="7.00"><span><b>Matcha Latte</b></span></li>
+          <li data-p="4.25" data-p2="5.75"><span><b>London Fog</b></span></li>
+          <li data-p="2.49" data-p2="2.99"><span><b>Brewed Coffee</b></span></li>
+        </ul>
+      </section>
+
+      <section class="panel" id="m-smoothies">
+        <h3>Smoothies</h3>
+        <ul class="items">
+          <li><span><b>Tropical</b></span></li>
+          <li><span><b>Strawberry Banana</b></span></li>
+          <li><span><b>Mixed Berry</b></span></li>
+          <li><span><b>Mango Matcha</b></span></li>
+          <li><span><b>Strawberry Matcha</b></span></li>
+          <li><span><b>Nutella Crush</b></span></li>
+        </ul>
+        <p class="panel-note">Smoothies are blended to order and priced at the counter.</p>
+      </section>
+
+      <section class="panel" id="m-sides">
+        <h3>On the side</h3>
+        <ul class="items" data-g="Side">
+          <li data-p="3.50"><span><b>Egg</b></span></li>
+          <li data-p="6.50"><span><b>Home Fries</b></span></li>
+          <li data-p="4.00"><span><b>Grilled Tomato</b></span></li>
+          <li data-p="2.50"><span><b>Extra Toast</b></span></li>
+          <li data-p="7.50"><span><b>Bacon, Ham, Sausage or Turkey</b></span></li>
+          <li data-p="3.00"><span><b>Cheese</b></span></li>
+          <li data-p="8.00"><span><b>Grilled Chicken</b></span></li>
+          <li data-p="6.00"><span><b>Fruit</b></span></li>
+          <li data-p="2.50" data-p2="3.50"><span><b>Avocado</b></span></li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <aside class="ticket rv" id="order" aria-labelledby="h-order">
+    <h3 id="h-order">Your pickup order</h3>
+    <p class="ticket-empty" id="ticket-empty">Tap a price to add it. Pay when you pick up at 325 Lakeshore Road East.</p>
+    <ul class="ticket-lines" id="ticket-lines" aria-live="polite"></ul>
+    <form class="ticket-form" id="ticket-form" hidden>
+      <p class="ticket-total"><span>Subtotal</span><b id="ticket-total">$0.00</b></p>
+      <p class="ticket-note">Tax is added at the counter.</p>
+      <div class="ticket-fields">
+        <label>Pickup time
+          <select id="ticket-time" name="time"></select>
+        </label>
+        <label>Name for the order
+          <input id="ticket-name" name="name" type="text" autocomplete="given-name" required maxlength="40" placeholder="First name">
+        </label>
+      </div>
+      <button class="btn" type="submit">Send pickup order</button>
+    </form>
+    <div class="ticket-done" id="ticket-done" hidden tabindex="-1">
+      <p class="ticket-done-h" id="ticket-done-h"></p>
+      <p>This preview does not send orders yet. To place this one today, call <a href="tel:+19058452267">(905) 845-2267</a>.</p>
+      <button class="btn" type="button" id="ticket-again">Start a new order</button>
+    </div>
+    <noscript><p>To order ahead, call <a href="tel:+19058452267">(905) 845-2267</a>.</p></noscript>
+  </aside>
+</section>
+
+<section class="case" id="case" data-photo="case" aria-labelledby="h-case">
+  <div class="sec-head">
+    <h2 id="h-case" class="rv">In the case</h2>
+  </div>
+  <p class="lead rv">We bake twice a day with real butter, so the croissant you pick up at three is as fresh as the one at seven.</p>
+  <div class="phone-photos">
+    <img src="../assets/img/almond.webp" width="1100" height="1100" loading="lazy" alt="An almond croissant on white paper, dusted with icing sugar">
+    <img src="../assets/img/sugar.webp" width="1000" height="1260" loading="lazy" alt="Sugar-dusted croissants on white plates">
+  </div>
+  <div class="case-list rv">
+    <div><h3>Croissants</h3><ul><li>Butter</li><li>Chocolate</li><li>Almond</li><li>Pistachio</li></ul></div>
+    <div><h3>Bread</h3><ul><li>Baguette</li></ul></div>
+    <div><h3>Pastries</h3><ul><li>Cinnamon bun</li><li>Napoleon</li><li>Eclair</li><li>Puff cream</li><li>Apple flan</li><li>Apple slice</li></ul></div>
+    <div><h3>Tarts</h3><ul><li>Apricot</li><li>Mixed berry</li><li>Hazelnut</li><li>Almond</li><li>Mini tarts</li></ul></div>
+    <div><h3>Squares and cookies</h3><ul><li>Brownie</li><li>Coconut squares</li><li>Almond squares</li><li>Almond half-moon</li><li>Pistachio half-moon</li><li>Jam cookie</li><li>Empire cookie</li></ul></div>
+  </div>
+  <p class="case-note rv"><span>The case changes with the day and the season. For a full box or a big order, call ahead and we will set it aside.</span> <a class="btn" href="tel:+19058452267">Call (905) 845-2267</a></p>
+</section>
+
+<section class="about" id="about" data-photo="about" aria-labelledby="h-about">
+  <div class="sec-head">
+    <h2 id="h-about" class="rv">On Lakeshore since 1991</h2>
+  </div>
+  <p class="lead rv">Croissant Express is a family-run bakery and café in downtown Oakville. The room is small and green, and the menu is written in chalk above the counter.</p>
+  <figure class="shop rv">
+    <img src="../assets/img/shop.webp" width="1700" height="1434" loading="lazy" alt="The counter at Croissant Express: a glass case of pastries under a hand-chalked menu wall">
+    <figcaption>The counter at 325 Lakeshore Road East.</figcaption>
+  </figure>
+  <dl class="facts rv">
+    <div><dt>Founded</dt><dd>1991</dd></div>
+    <div><dt>Baked</dt><dd>Twice a day</dd></div>
+    <div><dt>Butter</dt><dd>100% natural</dd></div>
+    <div><dt>Left at closing</dt><dd>To the food bank</dd></div>
+  </dl>
+</section>
+
+<section class="visit" id="visit" data-photo="visit" aria-labelledby="h-visit">
+  <div class="sec-head">
+    <h2 id="h-visit" class="rv">Find us</h2>
+  </div>
+  <dl class="where rv">
+    <div><dt>Address</dt><dd>325 Lakeshore Road East<br>Oakville, Ontario L6J 1J4</dd></div>
+    <div><dt>Hours</dt><dd>Monday to Friday, 7&nbsp;am to 5&nbsp;pm<br>Saturday and Sunday, 8&nbsp;am to 4&nbsp;pm</dd></div>
+    <div><dt>Phone</dt><dd><a href="tel:+19058452267">(905) 845-2267</a></dd></div>
+  </dl>
+  <p class="visit-act rv"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Croissant+Express+Bakery%2C+325+Lakeshore+Rd+E%2C+Oakville%2C+ON">Get directions</a> <a class="plain" href="#menu">Order for pickup</a></p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="invite rv">
+    <h2>Want secret deals??</h2>
+    <a class="btn" href="https://www.instagram.com/croissant__express/" rel="noopener">Follow @croissant__express</a>
+  </div>
+  <p class="legal"><span>© 2026 Croissant Express Bakery</span><span>Studio photographs from Pexels. Site concept by STOHRX.</span></p>
+</footer>
+</div>
+
+</div>
+
+<a class="cart-bar" id="cart-bar" href="#order" hidden><span id="cart-bar-n">1 item</span><b id="cart-bar-t">$0.00</b><span>View order</span></a>
+
+<script src="app.js?v=1" defer></script>
+</body>
+</html>

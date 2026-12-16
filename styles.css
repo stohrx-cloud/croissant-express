@@ -180,7 +180,7 @@ html:not(.js) .bar[open] summary i, .bar.is-open summary i { transform: rotate(4
 .ticket-done a { text-underline-offset: 4px; }
 [hidden] { display: none !important; }
 
-.cart-bar { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 20; display: none; align-items: center; gap: 12px; min-height: 58px; padding: 0 22px; border-radius: 999px; background: var(--pink); color: var(--ink); text-decoration: none; font-weight: 500; box-shadow: 0 10px 30px rgba(29, 28, 26, 0.28); /* taste-skill-ignore: a floating bar */ transform: translateY(140%); transition: transform 0.45s var(--ease); }
+.cart-bar { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 20; display: none; align-items: center; gap: 12px; min-height: 64px; padding: 0 22px; border-radius: 999px; background: var(--pink); color: var(--ink); text-decoration: none; font-weight: 500; border: 4px solid #fff; will-change: transform; transform: translateY(140%); transition: transform 0.45s var(--ease); }
 .cart-bar b { margin-right: auto; font-variant-numeric: tabular-nums; }
 .cart-bar.show { transform: none; }
 

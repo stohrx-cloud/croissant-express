@@ -76,13 +76,15 @@
     if (el._open === open) return;
     el._open = open;
     if (still || !el.animate) { el.hidden = !open; if (after) after(); return; }
-    var from = el.hidden ? 0 : el.getBoundingClientRect().height;
+    // padding closes with the height, so nothing pops at either end
+    var cs = getComputedStyle(el), was = el.hidden;
+    var from = was ? 0 : el.getBoundingClientRect().height, pt0 = was ? '0px' : cs.paddingTop, pb0 = was ? '0px' : cs.paddingBottom;
     if (el._anim) el._anim.cancel();
     el.hidden = false;
-    var to = open ? el.getBoundingClientRect().height : 0;
+    var to = open ? el.getBoundingClientRect().height : 0, pt1 = open ? cs.paddingTop : '0px', pb1 = open ? cs.paddingBottom : '0px';
     el.style.overflow = 'hidden';
     var a = el._anim = el.animate(
-      [{ height: from + 'px', opacity: open ? 0 : 1 }, { height: to + 'px', opacity: open ? 1 : 0 }],
+      [{ height: from + 'px', paddingTop: pt0, paddingBottom: pb0, opacity: open ? 0 : 1 }, { height: to + 'px', paddingTop: pt1, paddingBottom: pb1, opacity: open ? 1 : 0 }],
       { duration: Math.min(380, 220 + Math.abs(to - from) * 0.28), easing: EASE });
     a.onfinish = function () { el._anim = null; el.style.overflow = ''; if (!open) el.hidden = true; if (after) after(); };
   }
@@ -192,7 +194,7 @@
     totalEl.textContent = money(sum);
     barN.textContent = count + (count === 1 ? ' item' : ' items');
     barT.textContent = money(sum);
-    barEl.hidden = count === 0;
+    hasItems = count > 0;
     showBar();
   }
   lines.addEventListener('click', function (e) {
@@ -200,9 +202,16 @@
     change(b.closest('li').dataset.k, +b.dataset.by);
   });
 
-  // the bar only shows while the ticket itself is off screen
-  var ticketSeen = false;
-  function showBar() { barEl.classList.toggle('show', !barEl.hidden && !ticketSeen); }
+  // the bar only shows while the ticket itself is off screen. It is always drawn, parked below the screen, so sliding it in costs nothing.
+  var ticketSeen = false, hasItems = false;
+  barEl.hidden = false;
+  function showBar() {
+    var on = hasItems && !ticketSeen;
+    barEl.classList.toggle('show', on);
+    barEl.tabIndex = on ? 0 : -1;
+    if (on) barEl.removeAttribute('aria-hidden'); else barEl.setAttribute('aria-hidden', 'true');
+  }
+  showBar();
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { ticketSeen = es[0].isIntersecting; showBar(); }, { threshold: 0.15 }).observe(ticket);
   }
