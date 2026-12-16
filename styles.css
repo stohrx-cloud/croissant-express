@@ -24,7 +24,7 @@
   --body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --head: clamp(1.5rem, 1.05rem + 1.45vw, 2.125rem);
   --big: clamp(2.125rem, 0.9rem + 5.1vw, 5.25rem);
-  --mon: min(calc((100vw - 2 * var(--m)) / 4.41), 37svh);
+  --mon: min(calc((100vw - 2 * var(--m)) / 5.9), 25svh);
 
   --display: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif;
   --text: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -69,15 +69,17 @@ figcaption { margin-top: 12px; font-size: var(--small); color: var(--soft); }
 .nav-open.is-open::before { background: #57b85a; }
 .nav-open.is-closed::before { background: var(--pink-deep); }
 
-.name-wrap { padding-top: clamp(4px, 1.2vh, 18px); }
-.name { font: 400 var(--mon)/0.84 var(--display); letter-spacing: -0.015em; padding: 0.1em 0 0.13em; transform-origin: 0 100%; will-change: transform; }
+/* the first screen is one centred stack with air round it: the name, one sentence, one button */
+.name-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: min(calc(100svh - 76px), 62vw); padding: 28px 0 max(7svh, 44px); text-align: center; }
+.name { font: 400 var(--mon)/0.84 var(--display); letter-spacing: -0.015em; padding: 0.1em 0 0.13em; transform-origin: 50% 100%; will-change: transform; }
 .name .line { display: block; white-space: nowrap; }
 .cc { display: inline-block; width: auto; height: 1.06em; margin: -0.2em -0.025em -0.13em 0.03em; vertical-align: baseline; rotate: calc(-7deg + var(--roll, 0) * 24deg); }
 .name .cc { animation: roll 1.05s var(--ease) 0.15s backwards; }
 @keyframes roll { from { transform: translateX(-70vw) rotate(-300deg); } to { transform: none; } }
 
-.hero-say { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; padding: clamp(22px, 4vh, 40px) 0 clamp(26px, 4.4vh, 44px); }
-.hero-say > p:first-child { max-width: 30em; font-size: var(--head); line-height: 1.22; letter-spacing: -0.01em; text-wrap: balance; }
+.hero-say { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: clamp(20px, 3vh, 30px); padding-top: clamp(26px, 5.6vh, 58px); }
+.hero-say > p:first-child { max-width: 22em; font: 400 var(--head)/1.16 var(--display); letter-spacing: -0.005em; text-wrap: balance; }
+@media (min-width: 900px) { .hero-say > p:first-child { max-width: none; } .hero-say span { display: block; } }
 .hero-act { display: flex; align-items: center; gap: 8px 22px; flex-wrap: wrap; flex: none; }
 
 .band { display: flex; height: 68svh; min-height: 380px; margin: 0 calc(-1 * var(--m)); }
@@ -225,13 +227,12 @@ html:not(.js) .bar[open] summary i, .bar.is-open summary i { transform: rotate(4
   .ticket { padding: 24px 20px 22px; }
 }
 @media (max-width: 899px) {
-  :root { --mon: calc((100vw - 2 * var(--m)) / 4.41); }
+  :root { --mon: min(calc((100vw - 2 * var(--m)) / 4.41), 36svh); }
   .nav-open { display: none; }
   .nav { justify-content: flex-end; }
   .nav ul { width: 100%; justify-content: space-between; }
   .nav ul li:last-child { margin-left: auto; }
-  .hero-say { display: block; }
-  .hero-act { margin-top: 20px; }
+  .name-wrap { min-height: 0; padding: 10px 0 44px; }
   .band { flex-wrap: wrap; height: auto; min-height: 0; }
   .band figure { flex: none; height: 38svh; min-height: 230px; }
   .band .p1, .band .p4 { width: 64%; }
