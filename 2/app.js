@@ -194,7 +194,7 @@
     barN.textContent = n;
     barT.textContent = money(sum);
     hasItems = count > 0;
-    // on wide screens the button in the pink panel carries the order instead of a floating bar
+    // on wide screens the button in the side panel carries the order instead of a floating bar
     if (sideBtn) { sideBtn.textContent = count ? 'View order · ' + n + ' · ' + money(sum) : 'Order for pickup'; sideBtn.setAttribute('href', count ? '#order' : '#menu'); }
     showBar();
   }

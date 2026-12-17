@@ -77,25 +77,34 @@ h2 { font-size: var(--big); line-height: 1.02; letter-spacing: -0.02em; text-wra
 .nav-open.is-closed::before { background: #d9487e; }
 
 .hero-grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: center; padding-top: clamp(14px, 3.4vh, 40px); }
-.sign { grid-column: 1 / span 7; background: var(--paper); border-radius: var(--r); padding: clamp(26px, 4.2vw, 56px); padding-top: clamp(30px, 4.6vw, 60px); container-type: inline-size; }
+.sign { grid-column: 1 / span 7; container-type: inline-size; }
 .name { font: 400 clamp(3.5rem, 9.4vw, 7.75rem)/0.98 var(--display); letter-spacing: -0.025em; }
 @supports (font-size: 1cqw) { .name { font-size: calc(100cqw / 4.72); } }
 .name .line { display: block; white-space: nowrap; }
 .cc { display: inline-block; width: auto; height: 1em; margin: -0.2em 0 -0.1em 0.09em; vertical-align: baseline; rotate: calc(16deg + var(--roll, 0) * 18deg); }
 .name .cc { animation: settle 0.9s var(--ease) 0.1s backwards; }
 @keyframes settle { from { transform: translateX(0.5em) rotate(70deg); opacity: 0; } to { transform: none; opacity: 1; } }
-.sign .lead { margin-top: clamp(18px, 2.6vw, 30px); max-width: 26em; }
+.sign .lead { margin-top: clamp(20px, 2.6vw, 32px); max-width: 21em; font: 400 clamp(1.375rem, 1.05rem + 0.9vw, 1.875rem)/1.3 var(--display); letter-spacing: -0.01em; }
 .hero-act { display: flex; align-items: center; gap: 8px 22px; flex-wrap: wrap; margin-top: clamp(20px, 2.4vw, 28px); }
 
 .hero-prints { grid-column: 8 / -1; display: grid; grid-template-columns: repeat(10, 1fr); align-items: end; padding: 16px 0 12px; }
 .hero-prints .print { grid-row: 1; translate: 0 var(--drift, 0px); animation: pin 0.8s var(--ease) backwards; }
-.p-a { grid-column: 3 / -1; --tilt: 2.2deg; animation-delay: 0.2s; }
+.hero-prints { position: relative; }
+.p-a { grid-column: 2 / span 7; --tilt: 2.2deg; animation-delay: 0.2s; }
 .p-b { grid-column: 1 / span 5; --tilt: -5deg; z-index: 1; margin-bottom: 6%; animation-delay: 0.34s; }
-.p-b img { aspect-ratio: 1; }
+.p-c { grid-column: 7 / -1; align-self: start; --tilt: 6deg; z-index: 2; margin-top: -2%; padding: 9px; animation-delay: 0.46s; }
+.p-b img, .p-c img { aspect-ratio: 1; }
+.p-c::before { width: 56px; height: 20px; top: -10px; margin-left: -28px; }
+/* a round pink sticker on the corner of the big print */
+.sticker { position: absolute; z-index: 3; top: 4%; left: 2%; display: grid; place-content: center; width: clamp(92px, 8.4vw, 118px); aspect-ratio: 1; border-radius: 50%; background: var(--pink); text-align: center; font: 400 clamp(1.375rem, 1rem + 0.9vw, 1.75rem)/1 var(--display); rotate: -12deg; animation: stick 0.7s var(--ease) 0.7s backwards; }
+.sticker span { display: block; margin-bottom: 3px; font: 500 var(--small)/1 var(--text); }
+@keyframes stick { from { opacity: 0; transform: scale(0.6) rotate(-30deg); } to { opacity: 1; transform: none; } }
 @keyframes pin { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 
 /* ------------------------------------------------------------ the case */
-.case { background: var(--blush); padding: var(--gap) 0; }
+.case { position: relative; background: var(--blush); padding: var(--gap) 0; }
+/* the hero ends on a scalloped edge, like the paper round a cake box */
+.case::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 18px; background: radial-gradient(circle at 50% 100%, var(--blush) 17.5px, transparent 18px) 50% 0 / 36px 18px repeat-x; }
 .case-head { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: end; }
 .case-main { grid-column: 1 / span 6; }
 .case-main .lead { margin-top: clamp(14px, 1.8vw, 22px); max-width: 24em; }
@@ -230,7 +239,7 @@ h2 { font-size: var(--big); line-height: 1.02; letter-spacing: -0.02em; text-wra
   .nav ul { width: 100%; justify-content: space-between; }
   .nav ul li:last-child { margin-left: auto; }
   .hero-grid, .case-head, .menu-grid, .about-grid, .visit-grid, .foot-top { display: block; }
-  .hero-prints { max-width: 480px; margin: 34px auto 0; padding-inline: 8px; }
+  .hero-prints { max-width: 480px; margin: 44px auto 0; padding-inline: 8px; }
   .case-note { margin-top: 20px; }
   .case-prints { grid-template-columns: 1fr 1fr; gap: 30px 18px; }
   .order-col { margin-top: 24px; }
@@ -265,6 +274,6 @@ h2 { font-size: var(--big); line-height: 1.02; letter-spacing: -0.02em; text-wra
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .rv { opacity: 1; transform: none; transition: none; }
-  .name .cc, .hero-prints .print { animation: none; }
+  .name .cc, .hero-prints .print, .sticker { animation: none; }
   .btn, .add, .tab, .print, .cart-bar { transition: none; }
 }
